@@ -120,11 +120,6 @@ if __name__ == '__main__':
     # Step 3: Configure LoRA (Low-Rank Adaptation)
     config = LoraConfig(
         r=args.lorarank,  # LoRA rank
-        lora_alpha=16,  # LoRA scaling factor
-        target_modules=["qkv","fc1","fc2","head"],
-        lora_dropout=0.1,  # Dropout probability
-        bias="none",  # Do not update bias
-        modules_to_save=["head"],  # Fine-tune classifier
     )
     net_glob_lora = get_peft_model(vit, config).to(device)
     ini_lora_model_dict = copy.deepcopy(extract_lora_weights(net_glob_lora.state_dict()))
